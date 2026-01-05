@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Engineer – Day 1 to Day 36 Checklist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+p.subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.day {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.day h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.section {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.label {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.3);
+  margin-right: 10px;
+}
+
+.done {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 AI Engineer Checklist (Day 1 → Day 36)</h1>
+<p class="subtitle">No thinking. Just do one day. Tick. Repeat.</p>
+
+<div id="list"></div>
+
+<script>
+const days = [
+  {d:1, t:"Python async/await", w:"Allows waiting without freezing program",
+   s:"async def, await, asyncio.sleep",
+   p:"Run async function with 2s delay"},
+  {d:2, t:"FastAPI basics", w:"Turns Python into a web API",
+   s:"FastAPI app, @app.get",
+   p:"Create /hello endpoint"},
+  {d:3, t:"Pydantic validation", w:"Prevents bad input",
+   s:"BaseModel, type validation",
+   p:"POST API with name + age"},
+  {d:4, t:"REST API basics", w:"Standard API design",
+   s:"GET vs POST, status codes",
+   p:"Create add-task & get-task"},
+  {d:5, t:"Git & GitHub", w:"Track code changes",
+   s:"git init, commit, push",
+   p:"Push project to GitHub"},
+  {d:6, t:"Docker basics", w:"Run app anywhere",
+   s:"Dockerfile, image",
+   p:"Dockerize FastAPI app"},
+  {d:7, t:"Deploy API", w:"Make app public",
+   s:"Render deployment",
+   p:"Public API URL"},
+
+  {d:8, t:"LLM basics", w:"Understand AI limits",
+   s:"tokens, temperature",
+   p:"Change temperature & compare"},
+  {d:9, t:"Call LLM API", w:"Talk to AI",
+   s:"OpenAI API call",
+   p:"Python script asking AI"},
+  {d:10, t:"System vs User Prompt", w:"Control AI behavior",
+   s:"system role",
+   p:"Force bullet answers"},
+  {d:11, t:"Prompt Templates", w:"Reusable prompts",
+   s:"PromptTemplate",
+   p:"Explain-any-topic prompt"},
+  {d:12, t:"Structured Output", w:"Safe JSON responses",
+   s:"PydanticOutputParser",
+   p:"AI returns JSON"},
+  {d:13, t:"LLM Tools", w:"AI can act",
+   s:"@tool decorator",
+   p:"Calculator tool"},
+  {d:14, t:"Tool calling logic", w:"AI chooses tools",
+   s:"function calling",
+   p:"AI uses calculator"},
+
+  {d:15, t:"ReAct pattern", w:"AI thinks before acting",
+   s:"Thought → Action",
+   p:"Show reasoning"},
+  {d:16, t:"Memory basics", w:"AI remembers user",
+   s:"ConversationMemory",
+   p:"Remember name"},
+  {d:17, t:"Conversation memory", w:"Context continuity",
+   s:"Chat history",
+   p:"Follow-up questions"},
+  {d:18, t:"Planning agents", w:"Break tasks",
+   s:"Plan → Execute",
+   p:"Study plan generator"},
+  {d:19, t:"Self-reflection", w:"Improve answers",
+   s:"Critique loop",
+   p:"Improve response"},
+
+  {d:20, t:"LangGraph intro", w:"Control AI flow",
+   s:"Graph, nodes",
+   p:"2-step graph"},
+  {d:21, t:"StateGraph", w:"Track execution state",
+   s:"state schema",
+   p:"Retry counter"},
+  {d:22, t:"Conditional routing", w:"If/else logic",
+   s:"confidence check",
+   p:"Retry if low"},
+  {d:23, t:"Cycles", w:"Repeat safely",
+   s:"loop edges",
+   p:"Max 3 retries"},
+  {d:24, t:"Human-in-loop", w:"Prevent mistakes",
+   s:"pause/resume",
+   p:"Approval step"},
+  {d:25, t:"Multi-agent systems", w:"Team of AIs",
+   s:"roles",
+   p:"Researcher + Writer"},
+
+  {d:26, t:"RAG basics", w:"AI looks up facts",
+   s:"retrieve then answer",
+   p:"Chat with PDF"},
+  {d:27, t:"Chunking", w:"Better retrieval",
+   s:"text split",
+   p:"Compare chunk sizes"},
+  {d:28, t:"Embeddings", w:"Text → numbers",
+   s:"vector meaning",
+   p:"Print vector length"},
+  {d:29, t:"Vector DB", w:"Store embeddings",
+   s:"ChromaDB",
+   p:"Store & query docs"},
+  {d:30, t:"MMR retrieval", w:"Avoid duplicates",
+   s:"MMR",
+   p:"Compare results"},
+  {d:31, t:"Hybrid search", w:"Precision search",
+   s:"keyword + vector",
+   p:"Hybrid query"},
+
+  {d:32, t:"Knowledge graphs", w:"Understand relations",
+   s:"nodes & edges",
+   p:"Draw graph"},
+  {d:33, t:"Entity extraction", w:"Structure text",
+   s:"NER",
+   p:"Extract entities"},
+  {d:34, t:"Neo4j basics", w:"Graph database",
+   s:"create nodes",
+   p:"Person → Company"},
+  {d:35, t:"Cypher queries", w:"Query relations",
+   s:"MATCH",
+   p:"Find connections"},
+  {d:36, t:"GraphRAG", w:"Deep reasoning",
+   s:"vector + graph",
+   p:"Relationship question"}
+];
+
+const list = document.getElementById("list");
+
+days.forEach(day => {
+  const saved = localStorage.getItem("day"+day.d) === "true";
+
+  const div = document.createElement("div");
+  div.className = "day" + (saved ? " done" : "");
+
+  div.innerHTML = `
+    <h2>
+      <input type="checkbox" ${saved ? "checked" : ""} 
+        onchange="toggleDay(${day.d}, this)">
+      Day ${day.d}: ${day.t}
+    </h2>
+    <div class="section"><span class="label">Why:</span> ${day.w}</div>
+    <div class="section"><span class="label">Touch:</span> ${day.s}</div>
+    <div class="section"><span class="label">Mini Project:</span> ${day.p}</div>
+  `;
+
+  list.appendChild(div);
+});
+
+function toggleDay(d, el) {
+  localStorage.setItem("day"+d, el.checked);
+  location.reload();
+}
+</script>
+
+</body>
+</html>
